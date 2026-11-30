@@ -1,0 +1,10 @@
+{
+  "description": "Provides initial project setup for Figma Make deployment and preview workflows, helping teams verify their imported projects are ready to publish.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
