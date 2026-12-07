@@ -5,6 +5,13 @@
 .demo-button span { position: relative; }
 /* @end */
 
+/* @demo purple */
+.purple { border-radius: 8px; color: #fff; background: #9333ea; box-shadow: 0 1px 2px #0000000d; }
+.purple:hover { background: #7e22ce; }
+.purple:active { background: #6b21a8; }
+.purple:focus-visible { outline-color: #9333ea; outline-width: 2px; outline-offset: 2px; }
+/* @end */
+
 /* @demo classic */
 .classic { border-radius: 8px; color: #fff; background: #293c30; box-shadow: 0 2px 2px #24382b12; }
 .classic:hover { background: #3b5341; box-shadow: 0 5px 12px #24382b20; transform: translateY(-2px); }
