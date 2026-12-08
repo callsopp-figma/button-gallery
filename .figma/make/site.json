@@ -1,0 +1,15 @@
+{
+  "title": "Button Gallery \u2014 Small details. Big feelings.",
+  "description": "A small collection of buttons with a lot of personality. Explore, play, and copy interactive React button designs.",
+  "language": "en",
+  "robots": {
+    "index": false
+  },
+  "icons": {
+    "icon": "/favicon.svg"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
