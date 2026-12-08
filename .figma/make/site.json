@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A simple, centered coral button labeled Sparkle offers a clear, eye-catching interaction for users.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
