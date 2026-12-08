@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A clean, centered cyan button on a light background offers a simple, accessible interface for users to take a primary action.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
