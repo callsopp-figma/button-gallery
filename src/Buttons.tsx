@@ -151,6 +151,12 @@ export function Gradient() {
 }
 // @end
 
+// @demo sparkle
+export function Sparkle() {
+  return <button className="demo-button sparkle">Sparkle</button>
+}
+// @end
+
 // @demo minimal
 export function Minimal() {
   const [count, setCount] = useState(0)
