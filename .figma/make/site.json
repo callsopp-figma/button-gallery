@@ -1,0 +1,10 @@
+{
+  "description": "An interactive gallery of expressive React and CSS buttons.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
