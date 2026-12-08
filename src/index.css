@@ -6,3 +6,41 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+@layer components {
+  .shimmer-button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .shimmer-button::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(
+      110deg,
+      transparent 25%,
+      rgb(255 255 255 / 35%) 45%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .shimmer-button:hover::after {
+    animation: shimmer 700ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shimmer-button:hover::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(120%);
+  }
+}
