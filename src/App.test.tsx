@@ -69,6 +69,18 @@ describe('gallery workflows', () => {
     await user.click(screen.getByRole('button', { name: 'Reset all demos' }))
     expect(screen.getByRole('button', { name: /Hello, world/ })).toBeTruthy()
   })
+
+  it('opens the Pomodoro timer as a separate tab and starts a session', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Timer' }))
+    expect(screen.getByRole('heading', { name: 'Pomodoro timer' })).toBeTruthy()
+    expect(screen.queryAllByRole('article')).toHaveLength(0)
+    const start = screen.getByRole('button', { name: 'Start' })
+    await user.click(start)
+    expect(start.hasAttribute('disabled')).toBe(true)
+    expect(screen.getByText('Focusing')).toBeTruthy()
+  })
 })
 
 describe('stateful buttons', () => {
