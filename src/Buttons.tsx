@@ -157,3 +157,9 @@ export function Minimal() {
   return <button className="demo-button minimal" onClick={() => setCount(count + 1)}>{count ? `One more thing (${count})` : 'Less, but better'}<span>↗</span></button>
 }
 // @end
+
+// @demo cyan-glow
+export function CyanGlow() {
+  return <button className="demo-button cyan-glow">Click me</button>
+}
+// @end

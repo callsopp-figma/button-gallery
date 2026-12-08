@@ -1,0 +1,10 @@
+{
+  "description": "An interactive gallery of nineteen expressive React and CSS buttons, including a bright cyan glow variant.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

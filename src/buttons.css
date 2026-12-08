@@ -141,3 +141,10 @@
 .minimal > span { transition: transform .3s; font-size: 20px; }
 .minimal:hover > span { transform: translate(3px,-3px); }
 /* @end */
+
+/* @demo cyan-glow */
+.cyan-glow { color: #fff; background: #06b6d4; border-radius: 12px; box-shadow: 0 0 24px rgba(6, 182, 212, .55); font-weight: 600; }
+.cyan-glow:hover { background: #0891b2; box-shadow: 0 0 32px rgba(6, 182, 212, .7); }
+.cyan-glow:active { background: #0e7490; transform: scale(.97); }
+.cyan-glow:focus-visible { outline-color: #0891b2; outline-offset: 4px; }
+/* @end */
