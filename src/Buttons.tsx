@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
+// @demo amber
+export function Amber() {
+  return <button className="demo-button amber">Click Me</button>
+}
+// @end
+
 // @demo classic
 export function Classic() {
   const [done, setDone] = useState(false)
