@@ -141,3 +141,10 @@
 .minimal > span { transition: transform .3s; font-size: 20px; }
 .minimal:hover > span { transform: translate(3px,-3px); }
 /* @end */
+
+/* @demo red-button */
+.red-button { padding-inline: 24px; border-radius: 8px; background: #dc2626; color: #fff; font-weight: 600; box-shadow: 0 1px 2px #0000000d; }
+.red-button:hover { background: #b91c1c; }
+.red-button:active { background: #991b1b; }
+.red-button:focus-visible { outline-color: #dc2626; outline-offset: 2px; }
+/* @end */
