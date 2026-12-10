@@ -8,6 +8,7 @@ export const demos = [
   { id: 'classic', name: 'The everyday', category: 'Minimal', feel: 'Clean & confident', stage: 'sage', Component: Buttons.Classic },
   { id: 'lift', name: 'A little push', category: 'Playful', feel: 'Tactile · 3D press', stage: 'peach', Component: Buttons.Lift },
   { id: 'glow', name: 'After hours', category: 'Motion', feel: 'Soft neon · Glow', stage: 'night', Component: Buttons.Glow },
+  { id: 'red-glow', name: 'Ready when you are', category: 'Motion', feel: 'Radiant · Red glow', stage: 'night', Component: Buttons.RedGlow },
   { id: 'slide', name: 'On the move', category: 'Motion', feel: 'Directional · Hover fill', stage: 'cream', Component: Buttons.Slide },
   { id: 'like', name: 'Love at first click', category: 'Playful', feel: 'Expressive · Toggle', stage: 'pink', Component: Buttons.Like },
   { id: 'magnetic', name: 'Natural attraction', category: 'Motion', feel: 'Magnetic · Follows you', stage: 'lavender', Component: Buttons.Magnetic },

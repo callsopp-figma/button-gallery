@@ -25,6 +25,30 @@
 .glow:active { transform: scale(.96); }
 /* @end */
 
+/* @demo red-glow */
+.red-glow {
+  min-height: 50px;
+  padding-inline: 32px;
+  border: 1px solid #f8717166;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(to bottom, #ef4444, #b91c1c);
+  box-shadow: 0 8px 24px #dc262647, inset 0 1px 0 #ffffff40;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  transition: transform .3s ease-out, border-color .3s ease-out, background .3s ease-out, box-shadow .3s ease-out;
+}
+.red-glow:hover {
+  border-color: #fca5a5b3;
+  background: linear-gradient(to bottom, #f87171, #dc2626);
+  box-shadow: 0 0 36px #ef4448b8, 0 12px 32px #b91c1c66, inset 0 1px 0 #ffffff4d;
+  transform: translateY(-2px);
+}
+.red-glow:focus-visible { outline-color: #f87171; }
+.red-glow:active { transform: scale(.98); }
+/* @end */
+
 /* @demo slide */
 .slide { border: 1px solid #34372b; color: #34372b; background: transparent; border-radius: 30px; overflow: hidden; }
 .slide::before { content: ''; position: absolute; inset: 0; background: #34372b; transform: translateX(-101%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
