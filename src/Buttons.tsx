@@ -21,6 +21,12 @@ export function Glow() {
 }
 // @end
 
+// @demo activate
+export function Activate() {
+  return <button className="demo-button activate"><span>Activate</span></button>
+}
+// @end
+
 // @demo slide
 export function Slide() {
   const [done, setDone] = useState(false)

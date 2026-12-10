@@ -87,6 +87,9 @@ h1 { font-family: 'Manrope', sans-serif; font-size: clamp(50px, 5.2vw, 70px); li
 .button-card:hover { border-color: #cbd0c2; box-shadow: 0 5px 17px #313c2410; }
 .stage { min-width: 0; height: 186px; position: relative; display: flex; justify-content: center; align-items: center; border-radius: 9px 9px 0 0; }
 .sage { background: #eaf0e5; }.peach { background: #f9e9df; }.night { background: #25242b; }.cream { background: #f2f0e6; }.pink { background: #f9eaec; }.lavender { background: #eeebf6; }.blue { background: #e6edf7; }.lilac { background: #eee8f5; }.sand { background: #f2ede3; }.yellow { background: #fbf2d5; }.gray { background: #e9ebe3; }.pixel-stage { background: #dce7d9; background-image: linear-gradient(#567a4910 1px,transparent 1px),linear-gradient(90deg,#567a4910 1px,transparent 1px); background-size: 12px 12px; }
+.cyan-stage { background: #03090b; background-image: radial-gradient(circle at 50% 48%,rgba(0,229,255,.14),transparent 28%),linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px); background-size: auto,24px 24px,24px 24px; }
+.cyan-stage .demo-number { color: #67f5ff70; }
+.cyan-stage .save-button { color: #8adfe5; }
 .glass-stage { background: radial-gradient(ellipse at 30% 80%,#c3d2ad 0,transparent 65%),radial-gradient(ellipse at 80% 10%,#abafce 0,transparent 65%),#d4bfba; overflow: hidden; }
 .glass-stage::before { content: ''; position: absolute; width: 90px; height: 90px; border-radius: 50%; background: #fff6; top: 0; left: 10%; filter: blur(18px); }
 .demo-number { position: absolute; left: 15px; top: 14px; font-family: 'DM Sans', sans-serif; font-size: 9px; font-variant-numeric: tabular-nums; color: #6e77615c; letter-spacing: .5px; }
