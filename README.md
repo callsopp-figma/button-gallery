@@ -21,6 +21,8 @@ npm run preview  # Serve the production build locally
 
 ## Explore
 
+- Try the featured Aetherworks Ignition Switch at `/ignition/`. It keeps its own page and styles, separate from the original 18-button collection.
+
 - Filter by Minimal, Playful, Motion, or Utility; search by name or behavior.
 - Try magnetic hover, a tactile 3D press, animated glow, ripple, hold-to-confirm, loading/success, split buttons, and more.
 - Save favorites locally in your browser with the heart on each card.
