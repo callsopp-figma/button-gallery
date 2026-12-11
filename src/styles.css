@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&family=Press+Start+2P&display=swap');
 
 :root { font-family: 'DM Sans', sans-serif; color: #2d322c; background: #f8f8f5; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 * { box-sizing: border-box; }
@@ -87,6 +87,8 @@ h1 { font-family: 'Manrope', sans-serif; font-size: clamp(50px, 5.2vw, 70px); li
 .button-card:hover { border-color: #cbd0c2; box-shadow: 0 5px 17px #313c2410; }
 .stage { min-width: 0; height: 186px; position: relative; display: flex; justify-content: center; align-items: center; border-radius: 9px 9px 0 0; }
 .sage { background: #eaf0e5; }.peach { background: #f9e9df; }.night { background: #25242b; }.cream { background: #f2f0e6; }.pink { background: #f9eaec; }.lavender { background: #eeebf6; }.blue { background: #e6edf7; }.lilac { background: #eee8f5; }.sand { background: #f2ede3; }.yellow { background: #fbf2d5; }.gray { background: #e9ebe3; }.pixel-stage { background: #dce7d9; background-image: linear-gradient(#567a4910 1px,transparent 1px),linear-gradient(90deg,#567a4910 1px,transparent 1px); background-size: 12px 12px; }
+.ffvii-stage { background: linear-gradient(#94a7fa13 1px, transparent 1px) center / 16px 16px, linear-gradient(90deg, #94a7fa13 1px, transparent 1px) center / 16px 16px, radial-gradient(ellipse at center, #19234d, #090d21 80%); }
+.ffvii-stage .demo-number { color: #b2bfdf; }
 .glass-stage { background: radial-gradient(ellipse at 30% 80%,#c3d2ad 0,transparent 65%),radial-gradient(ellipse at 80% 10%,#abafce 0,transparent 65%),#d4bfba; overflow: hidden; }
 .glass-stage::before { content: ''; position: absolute; width: 90px; height: 90px; border-radius: 50%; background: #fff6; top: 0; left: 10%; filter: blur(18px); }
 .demo-number { position: absolute; left: 15px; top: 14px; font-family: 'DM Sans', sans-serif; font-size: 9px; font-variant-numeric: tabular-nums; color: #6e77615c; letter-spacing: .5px; }

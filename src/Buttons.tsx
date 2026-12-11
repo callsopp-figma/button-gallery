@@ -108,6 +108,25 @@ export function Pixel() {
 }
 // @end
 
+// @demo ffvii
+export function Ffvii() {
+  const [confirmed, setConfirmed] = useState(false)
+  return <div className="ffvii-demo">
+    <button type="button" className="demo-button ffvii" aria-pressed={confirmed} onClick={() => setConfirmed(current => !current)} onKeyDown={event => {
+      if (event.key === 'Escape' && confirmed) { event.preventDefault(); setConfirmed(false) }
+    }}>
+      <svg aria-hidden="true" viewBox="0 0 32 20" shapeRendering="crispEdges" className="ffvii-glove">
+        <path fill="#090a25" d="M15 2h14v1h2v1h1v4h-2v1h-8v8h-2v2H8v-2H5v-2H3v-2H1v-2H0V7h2V5h3V3h5v1h2v1h3z" />
+        <path fill="#fffef6" d="M15 4h14v1h1v2H17v1h3v2h-3v1h3v2h-4v1h3v2h-2v1H9v-2H6v-2H4v-2H2V8h2V6h2V5h3v1h3v2h3z" />
+        <path fill="#aab5d3" d="M2 9h2v2h2v2h3v2h8v-1h2v2h-2v1H9v-2H6v-2H4v-2H2zm15-3h13v1H17zM9 6h3v2h3v2h-2V9h-2V8H9z" />
+      </svg>
+      Continue
+    </button>
+    <span className="ffvii-status" role="status">{confirmed ? 'Selection confirmed' : ''}</span>
+  </div>
+}
+// @end
+
 // @demo jelly
 export function Jelly() {
   const [bounce, setBounce] = useState(0)
