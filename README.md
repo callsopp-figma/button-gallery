@@ -1,6 +1,6 @@
 # Button Gallery
 
-A React playground for the small details that make interfaces feel good. Eighteen original buttons, each with a different look and interaction.
+A React playground for the small details that make interfaces feel good. Nineteen buttons, each with a different look and interaction.
 
 ## Run locally
 
@@ -23,6 +23,7 @@ npm run preview  # Serve the production build locally
 
 - Filter by Minimal, Playful, Motion, or Utility; search by name or behavior.
 - Try magnetic hover, a tactile 3D press, animated glow, ripple, hold-to-confirm, loading/success, split buttons, and more.
+- Find the Prism Lab Rainbow Button under Playful and press it to cycle the glow and release a burst of color.
 - Save favorites locally in your browser with the heart on each card.
 - Open the code inspector to try an isolated demo and copy its React/TypeScript component and CSS. Each copied demo uses only React and CSS.
 - Switch between grid and list layouts, use the light/dark theme, or reduce motion from playground settings. System reduced-motion preferences are also respected.

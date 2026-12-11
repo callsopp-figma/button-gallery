@@ -6,10 +6,10 @@ import { Hold, Like, Loading, Split, Toggle } from './Buttons'
 import { demos, getSource } from './catalog'
 
 describe('gallery workflows', () => {
-  it('shows all 18 demos, combines category and search, and clears an empty result', async () => {
+  it('shows all 19 demos, combines category and search, and clears an empty result', async () => {
     const user = userEvent.setup()
     render(<App />)
-    expect(screen.getAllByRole('article')).toHaveLength(18)
+    expect(screen.getAllByRole('article')).toHaveLength(19)
     await user.click(screen.getByRole('button', { name: 'Motion' }))
     expect(screen.getAllByRole('article')).toHaveLength(5)
     await user.type(screen.getByRole('textbox', { name: 'Search buttons' }), 'ripple')
@@ -18,7 +18,24 @@ describe('gallery workflows', () => {
     await user.type(screen.getByRole('textbox'), 'no matches')
     expect(screen.queryAllByRole('article')).toHaveLength(0)
     await user.click(screen.getByRole('button', { name: 'Back to the collection' }))
-    expect(screen.getAllByRole('article')).toHaveLength(18)
+    expect(screen.getAllByRole('article')).toHaveLength(19)
+  })
+
+  it('finds the Prism Lab rainbow demo, counts bursts, and opens an independent preview', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Playful' }))
+    await user.type(screen.getByRole('textbox', { name: 'Search buttons' }), 'Prism Lab')
+    const card = within(screen.getByRole('article'))
+    const button = card.getByRole('button', { name: 'Unleash the rainbow' })
+    await user.click(button)
+    expect(card.getByRole('status').textContent).toBe('1 burst of color released')
+    await user.keyboard('{Enter}')
+    expect(card.getByRole('status').textContent).toBe('2 bursts of color released')
+    await user.click(card.getByRole('button', { name: 'View code for Rainbow Button' }))
+    const inspector = within(screen.getByRole('dialog', { name: 'Rainbow Button' }))
+    expect(inspector.getByRole('status').textContent).toBe('Go on, give it a press.')
+    expect(inspector.getByText(/export function Rainbow/)).toBeTruthy()
   })
 
   it('persists saved favorites across remounts and removes them', async () => {

@@ -141,3 +141,24 @@
 .minimal > span { transition: transform .3s; font-size: 20px; }
 .minimal:hover > span { transform: translate(3px,-3px); }
 /* @end */
+
+/* @demo rainbow */
+.rainbow-demo { position: relative; box-sizing: border-box; width: 100%; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 8px 0; isolation: isolate; pointer-events: none; background-color: #25242b; border-radius: 9px; }
+.rainbow-demo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, #e4d0ff38 1px, transparent 1px) 0 0 / 14px 14px; mask-image: radial-gradient(ellipse, black, transparent 78%); }
+.rainbow-demo .demo-button.rainbow { max-width: 100%; min-height: 44px; gap: 7px; padding: 6px 14px; border: 1px solid #ffffff99; border-radius: 999px; color: #21152d; font: 700 14px/1.2 system-ui, sans-serif; white-space: normal; box-shadow: inset 0 2px 2px #fff9, 0 0 26px #ae83ff6b; pointer-events: auto; }
+.rainbow-demo .rainbow:hover { transform: scale(1.04); }
+.rainbow-demo .rainbow:active { transform: scale(.96); }
+.rainbow-demo .rainbow:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.rainbow svg { width: 16px; height: 16px; flex: none; }
+.rainbow-demo p { margin: 0; color: #eee7ff; font: 500 14px/1.25 system-ui, sans-serif; text-align: center; }
+.rainbow-burst { position: absolute; inset: 0; overflow: hidden; }
+.rainbow-burst i { position: absolute; top: 48%; left: 50%; }
+.rainbow-burst b { display: block; width: 7px; height: 7px; border-radius: 2px; animation: rainbow-burst .65s ease-out both; }
+@keyframes rainbow-burst {
+  from { transform: translateX(10px) scale(.45); opacity: 1; }
+  to { transform: translateX(100px) scale(.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rainbow-demo .rainbow:hover, .rainbow-demo .rainbow:active { transform: none; } .rainbow-burst { display: none; } }
+.reduce-motion .rainbow-demo .rainbow { transform: none; }
+.reduce-motion .rainbow-burst { display: none; }
+/* @end */

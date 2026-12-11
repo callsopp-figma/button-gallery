@@ -157,3 +157,30 @@ export function Minimal() {
   return <button className="demo-button minimal" onClick={() => setCount(count + 1)}>{count ? `One more thing (${count})` : 'Less, but better'}<span>↗</span></button>
 }
 // @end
+
+// @demo rainbow
+export function Rainbow() {
+  const spectrum = ['#ff729d', '#ffac83', '#ffe78b', '#a1f3b0', '#79dbfa', '#a9adff', '#e7a1fb']
+  const [presses, setPresses] = useState(0)
+  const accent = presses ? spectrum[(presses - 1) % spectrum.length] : '#bca7ff'
+
+  return (
+    <div className="rainbow-demo" style={{ backgroundImage: `radial-gradient(ellipse, ${accent}39, transparent 70%)` }}>
+      {presses > 0 && (
+        <div className="rainbow-burst" key={presses} aria-hidden="true">
+          {spectrum.map((color, index) => (
+            <i key={color} style={{ rotate: `${index * 360 / spectrum.length + presses * 21}deg` }}>
+              <b style={{ background: color }} />
+            </i>
+          ))}
+        </div>
+      )}
+      <button type="button" className="demo-button rainbow" style={{ backgroundImage: `linear-gradient(105deg, ${spectrum.join(', ')})` }} onClick={() => setPresses(count => count + 1)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c0 6.1 3.9 10 10 10-6.1 0-10 3.9-10 10 0-6.1-3.9-10-10-10 6.1 0 10-3.9 10-10Z" fill="currentColor" /></svg>
+        Unleash the rainbow
+      </button>
+      <p role="status">{presses ? `${presses} ${presses === 1 ? 'burst' : 'bursts'} of color released` : 'Go on, give it a press.'}</p>
+    </div>
+  )
+}
+// @end
