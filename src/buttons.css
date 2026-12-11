@@ -94,7 +94,7 @@
 /* @end */
 
 /* @demo ffvii */
-.ffvii-demo { position: relative; box-sizing: border-box; width: min(100%, 290px); padding-inline: 18px; }
+.ffvii-demo { position: relative; box-sizing: border-box; container: ffvii / inline-size; width: min(100%, 290px); padding-inline: 18px; }
 .demo-button.ffvii, .stage .demo-button.ffvii {
   box-sizing: border-box; width: 100%; min-height: 62px; padding: 0 10px 0 21px;
   border: 3px solid #e1e5ef; border-radius: 8px;
@@ -104,13 +104,17 @@
   letter-spacing: -.08em; text-shadow: 2px 2px #040628;
   transition: transform .15s, filter .15s, box-shadow .15s;
 }
-.ffvii[aria-pressed=true] { background: linear-gradient(#344bc3, #2036a4, #14206b); }
-.ffvii:hover { filter: brightness(1.2); }
-.ffvii:focus-visible { outline: 2px solid #b8ceff; outline-offset: 6px; }
-.ffvii:active { transform: translateY(3px); box-shadow: 0 0 0 2px #11142b, inset 0 0 0 2px #7884ad, 0 3px 0 2px #040614; }
+.demo-button.ffvii[aria-pressed=true] { background: linear-gradient(#344bc3, #2036a4, #14206b); }
+.demo-button.ffvii:hover { filter: brightness(1.2); }
+.demo-button.ffvii:focus-visible { outline: 2px solid #b8ceff; outline-offset: 6px; }
+.demo-button.ffvii:active { transform: translateY(3px); box-shadow: 0 0 0 2px #11142b, inset 0 0 0 2px #7884ad, 0 3px 0 2px #040614; }
 .ffvii-glove { position: absolute; left: 0; top: 50%; width: clamp(30px, 4vw, 48px); height: auto; transform: translate(-48%, -50%); filter: drop-shadow(2px 2px #050523); pointer-events: none; transition: transform .15s; }
 .ffvii:hover .ffvii-glove, .ffvii:focus-visible .ffvii-glove { transform: translate(-35%, -50%); }
 .ffvii-status { position: absolute; top: calc(100% + 14px); inset-inline: 4px; color: #c1ebd0; text-align: center; font: 14px/1.2 'Courier New', monospace; }
+@container ffvii (max-width: 145px) {
+  .demo-button.ffvii, .stage .demo-button.ffvii { font: 700 14px/1.2 'Courier New', monospace; letter-spacing: 0; padding-inline: 15px 5px; }
+  .ffvii-glove { width: 27px; }
+}
 /* @end */
 
 /* @demo jelly */
