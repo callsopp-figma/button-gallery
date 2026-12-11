@@ -157,3 +157,36 @@ export function Minimal() {
   return <button className="demo-button minimal" onClick={() => setCount(count + 1)}>{count ? `One more thing (${count})` : 'Less, but better'}<span>↗</span></button>
 }
 // @end
+
+// @demo ffvii
+function Glove() {
+  return (
+    <svg viewBox="0 0 32 20" className="ffvii-glove" aria-hidden="true">
+      <path d="M1 7h4V4h7V2h5v3h13v2h2v5h-2v2H20v3h-4v2H7v-2H1z" fill="#080913" />
+      <path d="M3 8h4V6h6V4h3v3h13v2h1v2H17v2h3v2h-5v2H8v-2H3z" fill="#fffef4" />
+      <path d="M3 9h3v6H3zm5 5h7v3H8zm7-3h2v2h3v2h-5zm4-1h11v1H19z" fill="#a2a9ba" />
+      <path d="M7 7h2v8H7zm5 0h4v2h-4z" fill="#d5d9de" />
+    </svg>
+  )
+}
+
+export function FFVII() {
+  const [confirmed, setConfirmed] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  function activate() {
+    clearTimeout(timer.current)
+    setConfirmed(true)
+    timer.current = setTimeout(() => setConfirmed(false), 1400)
+  }
+
+  return <div className="ffvii-command">
+    <button type="button" className={`ffvii${confirmed ? ' is-confirmed' : ''}`} onClick={activate}>
+      <Glove />
+      <span className="ffvii-face">Attack</span>
+    </button>
+    <span className="ffvii-status" role="status">{confirmed ? 'Command confirmed' : ''}</span>
+  </div>
+}
+// @end

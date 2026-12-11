@@ -6,10 +6,10 @@ import { Hold, Like, Loading, Split, Toggle } from './Buttons'
 import { demos, getSource } from './catalog'
 
 describe('gallery workflows', () => {
-  it('shows all 18 demos, combines category and search, and clears an empty result', async () => {
+  it('shows all 19 demos, combines category and search, and clears an empty result', async () => {
     const user = userEvent.setup()
     render(<App />)
-    expect(screen.getAllByRole('article')).toHaveLength(18)
+    expect(screen.getAllByRole('article')).toHaveLength(19)
     await user.click(screen.getByRole('button', { name: 'Motion' }))
     expect(screen.getAllByRole('article')).toHaveLength(5)
     await user.type(screen.getByRole('textbox', { name: 'Search buttons' }), 'ripple')
@@ -18,7 +18,23 @@ describe('gallery workflows', () => {
     await user.type(screen.getByRole('textbox'), 'no matches')
     expect(screen.queryAllByRole('article')).toHaveLength(0)
     await user.click(screen.getByRole('button', { name: 'Back to the collection' }))
-    expect(screen.getAllByRole('article')).toHaveLength(18)
+    expect(screen.getAllByRole('article')).toHaveLength(19)
+  })
+
+  it('finds the FFVII command in Playful and confirms keyboard activation', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Playful' }))
+    await user.type(screen.getByRole('textbox', { name: 'Search buttons' }), 'ffvii')
+    const card = screen.getByRole('article')
+    expect(within(card).getByRole('heading', { name: 'Command Button' })).toBeTruthy()
+    await user.click(within(card).getByRole('button', { name: 'Attack' }))
+    expect(within(card).getByRole('status').textContent).toBe('Command confirmed')
+    await user.click(screen.getByRole('button', { name: 'View code for Command Button' }))
+    const dialog = screen.getByRole('dialog', { name: 'Command Button' })
+    within(dialog).getByRole('button', { name: 'Attack' }).focus()
+    await user.keyboard('{Enter}')
+    expect(within(dialog).getByRole('status').textContent).toBe('Command confirmed')
   })
 
   it('persists saved favorites across remounts and removes them', async () => {

@@ -22,6 +22,7 @@ export const demos = [
   { id: 'split', name: 'Keep your options open', category: 'Utility', feel: 'Split · Dropdown', stage: 'cream', Component: Buttons.Split },
   { id: 'tactile', name: 'Power trip', category: 'Utility', feel: 'Hardware · Toggle', stage: 'gray', Component: Buttons.Tactile },
   { id: 'gradient', name: 'A brighter idea', category: 'Playful', feel: 'Gradient · Color shift', stage: 'pink', Component: Buttons.Gradient },
+  { id: 'ffvii', name: 'Command Button', category: 'Playful', feel: 'FFVII · Battle menu', stage: 'night ffvii-stage', Component: Buttons.FFVII },
   { id: 'minimal', name: 'Quietly confident', category: 'Minimal', feel: 'Understated · Underline', stage: 'sage', Component: Buttons.Minimal },
 ] as const
 export type Demo = typeof demos[number]
