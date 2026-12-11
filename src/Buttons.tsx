@@ -157,3 +157,22 @@ export function Minimal() {
   return <button className="demo-button minimal" onClick={() => setCount(count + 1)}>{count ? `One more thing (${count})` : 'Less, but better'}<span>↗</span></button>
 }
 // @end
+
+// @demo command
+export function Command() {
+  const [confirmed, setConfirmed] = useState(false)
+  return <div className="command-preview">
+    <button type="button" className="demo-button command" onClick={() => setConfirmed(current => !current)}>
+      <svg className="command-glove" aria-hidden="true" viewBox="0 0 40 28" shapeRendering="crispEdges">
+      <path fill="#06091b" d="M1 9h7V6h7V4h21v2h3v5h-3v2H25v2h5v5h-3v4h-4v2H10v-2H6v-3H1z" />
+      <path fill="#fff" d="M8 11h3V8h6V6h18v1h2v3H22v2h3v2h-5v2h8v3h-3v4h-4v1H11v-2H8z" />
+      <path fill="#a4b5d5" d="M9 18h4v3h11v2h-3v1H11v-2H8v-8h1zm12-8h14v1H23v2h-3v-2zm1 7h6v2h-6zm-2 3h5v1h-5z" />
+      <path fill="#e0e8f7" d="M3 11h4v8H3z" />
+      <path fill="#8194b6" d="M3 17h4v2H3z" />
+      </svg>
+      <span>{confirmed ? 'Back' : 'Continue'}</span>
+    </button>
+    <p className="command-status" role="status">{confirmed ? 'Command confirmed' : 'Awaiting input'}</p>
+  </div>
+}
+// @end
