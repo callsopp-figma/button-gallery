@@ -141,3 +141,58 @@
 .minimal > span { transition: transform .3s; font-size: 20px; }
 .minimal:hover > span { transform: translate(3px,-3px); }
 /* @end */
+
+
+/* @demo command */
+.command-preview {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: min(100%, 330px);
+  padding: 12px 20px 8px 34px;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at center, #202c61 0%, #121b42 55%, #090f28 100%);
+}
+.command-preview > .demo-button.command {
+  width: min(100%, 210px);
+  min-height: 54px;
+  padding: 4px 8px;
+  border: 1px solid #f1f5fe;
+  border-radius: 9px;
+  color: #fff;
+  background: linear-gradient(174deg, #f3f6fd 3%, #8b96ad 52%, #dce4f0 100%);
+  box-shadow: 0 0 0 1px #03051d, 0 7px 0 -3px #030419, 0 12px 24px #03041999;
+  font: 500 clamp(18px, 4vw, 28px)/1 'Pixelify Sans', monospace;
+  text-shadow: 2px 3px 0 #050729;
+}
+.command::before {
+  position: absolute;
+  inset: 4px;
+  content: '';
+  border: 1px solid #080d3d;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at top left, #343bd8, transparent 85%), linear-gradient(145deg, #192aa0, #080c4a 72%, #03052b);
+  box-shadow: inset 0 1px 0 #7f8bfa, inset 0 -2px 0 #02031c;
+  transition: filter .15s;
+}
+.command:hover { transform: translateY(-2px); }
+.command:hover::before { filter: brightness(1.25); }
+.command:active { transform: translateY(3px); }
+.command:focus-visible { outline: 3px solid #9ff8dc; outline-offset: 4px; }
+.command-glove {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: -25px;
+  width: 36px;
+  pointer-events: none;
+  transform: translateY(-50%);
+  filter: drop-shadow(2px 3px 0 #030419);
+  transition: translate .15s;
+}
+.command:hover .command-glove, .command:focus-visible .command-glove { translate: 3px; }
+.command-status { margin: 0; color: #d7e0ff; font: 500 14px/1.2 system-ui, sans-serif; text-align: center; }
+.command-status::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 6px 2px 0; border-radius: 50%; background: #9ff8dc; box-shadow: 0 0 9px #9ff8dc80; }
+/* @end */

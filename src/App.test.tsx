@@ -2,14 +2,14 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import App from './App'
-import { Hold, Like, Loading, Split, Toggle } from './Buttons'
+import { Command, Hold, Like, Loading, Split, Toggle } from './Buttons'
 import { demos, getSource } from './catalog'
 
 describe('gallery workflows', () => {
-  it('shows all 18 demos, combines category and search, and clears an empty result', async () => {
+  it('shows all 19 demos, combines category and search, and clears an empty result', async () => {
     const user = userEvent.setup()
     render(<App />)
-    expect(screen.getAllByRole('article')).toHaveLength(18)
+    expect(screen.getAllByRole('article')).toHaveLength(19)
     await user.click(screen.getByRole('button', { name: 'Motion' }))
     expect(screen.getAllByRole('article')).toHaveLength(5)
     await user.type(screen.getByRole('textbox', { name: 'Search buttons' }), 'ripple')
@@ -18,7 +18,7 @@ describe('gallery workflows', () => {
     await user.type(screen.getByRole('textbox'), 'no matches')
     expect(screen.queryAllByRole('article')).toHaveLength(0)
     await user.click(screen.getByRole('button', { name: 'Back to the collection' }))
-    expect(screen.getAllByRole('article')).toHaveLength(18)
+    expect(screen.getAllByRole('article')).toHaveLength(19)
   })
 
   it('persists saved favorites across remounts and removes them', async () => {
@@ -72,6 +72,17 @@ describe('gallery workflows', () => {
 })
 
 describe('stateful buttons', () => {
+  it('confirms the command with Enter and returns to the initial state', async () => {
+    const user = userEvent.setup()
+    render(<Command />)
+    await user.tab()
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('status').textContent).toBe('Command confirmed')
+    await user.click(screen.getByRole('button', { name: 'Back' }))
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeTruthy()
+    expect(screen.getByRole('status').textContent).toBe('Awaiting input')
+  })
+
   it('toggles the like count and accessible switch state', async () => {
     const user = userEvent.setup()
     render(<><Like /><Toggle /></>)
