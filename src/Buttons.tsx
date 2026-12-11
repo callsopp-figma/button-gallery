@@ -7,6 +7,12 @@ export function Classic() {
 }
 // @end
 
+// @demo red
+export function Red() {
+  return <button className="demo-button red">Button</button>
+}
+// @end
+
 // @demo lift
 export function Lift() {
   const [count, setCount] = useState(0)
